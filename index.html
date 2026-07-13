@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart2india | Shop, Track, Receive — Simplified Online Shopping Across India</title>
+<style>
+  :root{
+    --indigo-950:#151c33;
+    --indigo-900:#1c2747;
+    --indigo-800:#28345c;
+    --cream:#fdf7ee;
+    --marigold:#f3821e;
+    --marigold-dark:#d66a0d;
+    --teal:#12a894;
+    --teal-dark:#0c8474;
+    --ink:#1a1f2e;
+    --muted:#5b6478;
+    --line:rgba(21,28,51,0.1);
+    --radius:14px;
+    --maxw:1180px;
+    --font-display:'Sora', 'Poppins', system-ui, sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--indigo-950);
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px;height:2px;
+    background:var(--marigold);
+    display:inline-block;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 30px;
+    border-radius:999px;
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--marigold);
+    color:#fff;
+    box-shadow:0 8px 20px -6px rgba(243,130,30,0.55);
+  }
+  .btn-primary:hover{background:var(--marigold-dark);transform:translateY(-2px);box-shadow:0 12px 24px -6px rgba(243,130,30,0.6);}
+  .btn-outline{
+    background:transparent;
+    border-color:var(--indigo-950);
+    color:var(--indigo-950);
+  }
+  .btn-outline:hover{background:var(--indigo-950);color:#fff;transform:translateY(-2px);}
+  .btn-light{
+    background:#fff;
+    color:var(--indigo-950);
+  }
+  .btn-light:hover{background:var(--marigold);color:#fff;transform:translateY(-2px);}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(253,247,238,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:16px;padding-bottom:16px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.35rem;
+    color:var(--indigo-950);
+  }
+  .logo .dot{
+    width:11px;height:11px;border-radius:50%;
+    background:var(--marigold);
+    box-shadow:0 0 0 4px rgba(243,130,30,0.18);
+  }
+  .navlinks{
+    display:flex;align-items:center;gap:34px;
+    font-weight:600;font-size:0.95rem;color:var(--indigo-900);
+  }
+  .navlinks a{position:relative;padding:4px 0;}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:-2px;
+    width:0;height:2px;background:var(--marigold);
+    transition:width 0.25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .burger span{width:24px;height:2px;background:var(--indigo-950);display:block;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 60px;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(18,168,148,0.14), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(243,130,30,0.14), transparent 50%),
+      var(--cream);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:50px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.5rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--marigold);
+  }
+  .hero p.lead{
+    font-size:1.12rem;
+    color:var(--muted);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+  .hero-stats div strong{
+    display:block;font-family:var(--font-display);
+    font-size:1.5rem;color:var(--indigo-950);
+  }
+  .hero-stats div span{font-size:0.82rem;color:var(--muted);}
+
+  /* Route/tracking visual signature */
+  .route-card{
+    position:relative;
+    background:var(--indigo-950);
+    border-radius:24px;
+    padding:38px 30px 30px;
+    color:#fff;
+    box-shadow:0 30px 60px -20px rgba(21,28,51,0.45);
+  }
+  .route-card .rc-top{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:30px;
+  }
+  .route-card .rc-top span{font-size:0.78rem;color:#a9b2c9;letter-spacing:0.05em;text-transform:uppercase;font-weight:700;}
+  .route-card .rc-top .pill{
+    background:rgba(18,168,148,0.18);
+    color:#5fe0cb;
+    padding:5px 12px;border-radius:999px;
+    font-size:0.72rem;font-weight:700;
+  }
+  .route{position:relative;padding-left:6px;}
+  .route-step{
+    position:relative;
+    display:flex;gap:16px;
+    padding-bottom:30px;
+  }
+  .route-step:last-child{padding-bottom:0;}
+  .route-step::before{
+    content:"";
+    position:absolute;left:9px;top:22px;bottom:-8px;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.35) 0 5px, transparent 5px 10px);
+  }
+  .route-step:last-child::before{display:none;}
+  .route-node{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--marigold);
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.65rem;font-weight:800;color:#fff;
+    z-index:1;
+  }
+  .route-step.done .route-node{background:var(--teal);}
+  .route-step.pending .route-node{background:rgba(255,255,255,0.25);}
+  .route-text strong{display:block;font-size:0.95rem;font-weight:700;}
+  .route-text span{font-size:0.8rem;color:#a9b2c9;}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:90px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:1.05rem;}
+
+  /* ===== HOW IT WORKS ===== */
+  .steps-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .step-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 24px;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .step-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(21,28,51,0.22);}
+  .step-num{
+    font-family:var(--font-display);
+    font-size:0.85rem;font-weight:800;
+    color:var(--marigold);
+    margin-bottom:16px;
+    letter-spacing:0.05em;
+  }
+  .step-card h3{font-size:1.1rem;margin-bottom:10px;}
+  .step-card p{color:var(--muted);font-size:0.92rem;}
+
+  /* ===== TRACKING (dark band) ===== */
+  .tracking{
+    background:var(--indigo-950);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .tracking::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%, rgba(18,168,148,0.22), transparent 55%);
+    pointer-events:none;
+  }
+  .tracking .wrap{
+    position:relative;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .tracking .eyebrow{color:#5fe0cb;}
+  .tracking h2{color:#fff;}
+  .tracking p.lead{color:#b7bfd4;font-size:1.05rem;max-width:480px;margin-bottom:30px;}
+  .track-list{display:flex;flex-direction:column;gap:18px;}
+  .track-list li{
+    display:flex;gap:14px;align-items:flex-start;
+    font-size:0.98rem;color:#dfe3ee;
+  }
+  .track-list li .tick{
+    width:24px;height:24px;border-radius:50%;
+    background:rgba(18,168,148,0.22);
+    color:#5fe0cb;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.75rem;font-weight:800;flex-shrink:0;
+  }
+  .track-visual{
+    background:var(--indigo-900);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+  }
+  .track-visual .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .track-visual .bar-row:last-child{margin-bottom:0;}
+  .track-visual .bar-label{font-size:0.78rem;color:#a9b2c9;width:110px;flex-shrink:0;}
+  .track-bar{
+    flex:1;height:8px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;
+  }
+  .track-bar span{
+    display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg, var(--teal), var(--marigold));
+  }
+
+  /* ===== REVIEWS / TRUST ===== */
+  .trust-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+  }
+  .trust-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 18px;
+    text-align:center;
+  }
+  .trust-card .icon{
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(243,130,30,0.12);
+    color:var(--marigold-dark);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 14px;
+    font-size:1.2rem;font-weight:800;
+  }
+  .trust-card h4{font-size:0.92rem;margin-bottom:6px;}
+  .trust-card p{font-size:0.8rem;color:var(--muted);}
+  .reviews-note{
+    margin-top:34px;
+    background:linear-gradient(135deg, rgba(18,168,148,0.08), rgba(243,130,30,0.08));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    font-size:0.95rem;
+    color:var(--indigo-900);
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .reviews-note strong{color:var(--indigo-950);}
+
+  /* ===== ABOUT COMPANY ===== */
+  .about-band{
+    background:#fff;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;
+  }
+  .about-grid h2{margin-bottom:18px;}
+  .about-grid p{color:var(--muted);margin-bottom:20px;}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .pillar{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px;
+  }
+  .pillar strong{
+    display:block;font-family:var(--font-display);
+    font-size:0.95rem;margin-bottom:6px;color:var(--indigo-950);
+  }
+  .pillar span{font-size:0.83rem;color:var(--muted);}
+
+  /* ===== WHY CHOOSE (benefits) ===== */
+  .benefits-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+  }
+  .benefit-card{
+    border-radius:var(--radius);
+    padding:28px 22px;
+    color:#fff;
+    min-height:200px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    position:relative;
+    overflow:hidden;
+  }
+  .benefit-card h3{color:#fff;font-size:1.05rem;margin-bottom:8px;}
+  .benefit-card p{font-size:0.85rem;color:rgba(255,255,255,0.85);}
+  .benefit-card:nth-child(1){background:linear-gradient(155deg,#1c2747,#28345c);}
+  .benefit-card:nth-child(2){background:linear-gradient(155deg,#0c8474,#12a894);}
+  .benefit-card:nth-child(3){background:linear-gradient(155deg,#d66a0d,#f3821e);}
+  .benefit-card:nth-child(4){background:linear-gradient(155deg,#28345c,#1c2747);}
+  .benefit-mark{
+    position:absolute;top:18px;right:20px;
+    font-family:var(--font-display);font-weight:800;
+    font-size:0.75rem;letter-spacing:0.08em;
+    color:rgba(255,255,255,0.55);
+  }
+
+  /* ===== FUTURE / CTA BAND ===== */
+  .future{
+    background:var(--cream);
+    text-align:center;
+  }
+  .future .wrap{max-width:760px;}
+  .future h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:18px;}
+  .future p{color:var(--muted);font-size:1.05rem;margin-bottom:34px;}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:800px;margin:0 auto;}
+  .faq-item{
+    border-bottom:1px solid var(--line);
+  }
+  .faq-q{
+    width:100%;
+    background:none;border:none;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 4px;
+    cursor:pointer;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1rem;
+    color:var(--indigo-950);
+    text-align:left;
+  }
+  .faq-q .plus{
+    font-size:1.3rem;color:var(--marigold);
+    transition:transform 0.25s ease;
+    flex-shrink:0;margin-left:16px;
+  }
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.3s ease;
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+  .faq-a-inner{padding:0 4px 22px;max-width:680px;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--indigo-950);
+    color:#c4cade;
+    padding:64px 0 26px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+    gap:40px;
+    padding-bottom:44px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo{
+    font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:#fff;
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .footer-logo .dot{width:10px;height:10px;border-radius:50%;background:var(--marigold);}
+  .footer-grid p{font-size:0.88rem;line-height:1.7;color:#9aa2ba;max-width:280px;}
+  .footer-grid h5{
+    color:#fff;font-family:var(--font-display);font-size:0.85rem;
+    letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;
+  }
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a{font-size:0.9rem;color:#c4cade;transition:color 0.2s ease;}
+  .footer-grid ul a:hover{color:var(--marigold);}
+  .pr-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    padding:16px;
+    font-size:0.85rem;
+  }
+  .pr-box a{
+    color:#5fe0cb;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-top:6px;
+  }
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:26px;
+    font-size:0.82rem;color:#7b8299;
+    flex-wrap:wrap;gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:980px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .tracking .wrap{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .steps-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-grid{grid-template-columns:repeat(2,1fr);}
+    .benefits-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:560px){
+    .steps-grid{grid-template-columns:1fr;}
+    .trust-grid{grid-template-columns:1fr;}
+    .benefits-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+
+    <a href="#top" class="logo">
+      <img src="https://www.cart2india.com/images/icons/logo.png"
+           alt="Cart2india Logo"
+           class="nav-logo">
+    </a>
+
+    <div class="navlinks">
+      <a href="#how-it-works">How it Works</a>
+      <a href="#tracking">Tracking</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About Us</a>
+      <a href="#faq">FAQs</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="https://www.cart2india.com/" class="btn btn-primary" style="padding:10px 22px;">
+        Shop Now
+      </a>
+    </div>
+
+    <button class="burger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Online Shopping, Simplified</p>
+      <h1>Shop smarter, track <em>every step</em>, and shop with confidence across India.</h1>
+      <p class="lead">Cart2india brings product discovery, secure ordering, and real-time delivery visibility into one simple online shopping experience — built for how India shops today.</p>
+      <div class="hero-actions">
+        <a href="https://www.cart2india.com/" class="btn btn-primary">Start Shopping</a>
+      
+      </div>
+      <div class="hero-stats">
+        <div><strong>4 Steps</strong><span>Browse to Delivery</span></div>
+        <div><strong>Live</strong><span>Order Tracking</span></div>
+        <div><strong>Secure</strong><span>Payment Options</span></div>
+      </div>
+    </div>
+
+    <div class="route-card">
+      <div class="rc-top">
+        <span>Order #C2I-48213</span>
+        <span class="pill">In Transit</span>
+      </div>
+      <div class="route">
+        <div class="route-step done">
+          <div class="route-node">✓</div>
+          <div class="route-text"><strong>Order Confirmed</strong><span>Payment verified securely</span></div>
+        </div>
+        <div class="route-step done">
+          <div class="route-node">✓</div>
+          <div class="route-text"><strong>Packed &amp; Dispatched</strong><span>Handed to delivery partner</span></div>
+        </div>
+        <div class="route-step">
+          <div class="route-node">●</div>
+          <div class="route-text"><strong>Out for Delivery</strong><span>On its way to your address</span></div>
+        </div>
+        <div class="route-step pending">
+          <div class="route-node">○</div>
+          <div class="route-text"><strong>Delivered</strong><span>Expected today, by evening</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">How Cart2india Works</p>
+      <h2>From browsing to your doorstep, in four simple steps</h2>
+      <p>A straightforward shopping journey designed around accessibility, transparency, and convenience.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">STEP 01</div>
+        <h3>Browse Products</h3>
+        <p>Explore the products available on the platform and select items that match your requirements.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 02</div>
+        <h3>Place Your Order</h3>
+        <p>Complete your purchase securely through the available payment options at checkout.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 03</div>
+        <h3>Track Your Delivery</h3>
+        <p>Once confirmed, monitor your shipment's progress using Cart2india Tracking.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 04</div>
+        <h3>Receive Your Order</h3>
+        <p>Enjoy a convenient delivery experience with regular updates along the way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracking" id="tracking">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Cart2india Tracking</p>
+      <h2>Stay updated, every step of the way</h2>
+      <p class="lead">Tracking transparency is central to how Cart2india works. Know exactly where your order is, and when it will arrive.</p>
+      <ul class="track-list">
+        <li><span class="tick">✓</span> Check your current order status anytime</li>
+        <li><span class="tick">✓</span> Monitor delivery progress in real time</li>
+        <li><span class="tick">✓</span> Plan ahead for your order's arrival</li>
+        <li><span class="tick">✓</span> Receive timely updates at every stage</li>
+      </ul>
+    </div>
+    <div class="track-visual">
+      <div class="bar-row"><span class="bar-label">Confirmed</span><div class="track-bar"><span style="width:100%"></span></div></div>
+      <div class="bar-row"><span class="bar-label">Dispatched</span><div class="track-bar"><span style="width:100%"></span></div></div>
+      <div class="bar-row"><span class="bar-label">In Transit</span><div class="track-bar"><span style="width:65%"></span></div></div>
+      <div class="bar-row"><span class="bar-label">Delivered</span><div class="track-bar"><span style="width:15%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Cart2india Reviews</p>
+      <h2>What shoppers weigh before choosing a platform</h2>
+      <p>Before choosing where to shop online, customers look into these aspects of the experience.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card"><div class="icon">01</div><h4>Shopping Convenience</h4><p>Ease of browsing and finding products</p></div>
+      <div class="trust-card"><div class="icon">02</div><h4>Order Processing</h4><p>How smoothly a purchase gets confirmed</p></div>
+      <div class="trust-card"><div class="icon">03</div><h4>Delivery Communication</h4><p>Clear updates from order to arrival</p></div>
+      <div class="trust-card"><div class="icon">04</div><h4>Platform Usability</h4><p>How simple the site is to navigate</p></div>
+      <div class="trust-card"><div class="icon">05</div><h4>Support Response</h4><p>How quickly queries are resolved</p></div>
+    </div>
+    <div class="reviews-note">
+      <span>💬</span>
+      <div><strong>A note on reviews:</strong> Customer feedback and reviews play an important role in building trust in online retail. We encourage shoppers to share their experience after every order to help others shop with confidence.</div>
+    </div>
+  </div>
+</section>
+
+<section class="about-band" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">Cart2india Online Retail Private Limited</p>
+      <h2>The organization behind Cart2india</h2>
+      <p>Cart2india Online Retail Private Limited is the company behind the Cart2india platform, focused on building digital retail solutions that meet the changing needs of online shoppers across India.</p>
+      <a href="#top" class="btn btn-primary">Explore the Platform</a>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><strong>Customer Convenience</strong><span>Designed around what shoppers actually need</span></div>
+      <div class="pillar"><strong>Technology-Driven</strong><span>Digital-first shopping solutions</span></div>
+      <div class="pillar"><strong>Reliable Order Management</strong><span>Structured, dependable fulfillment</span></div>
+      <div class="pillar"><strong>Digital Accessibility</strong><span>Commerce that's easy to reach</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why-choose">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Why Choose Cart2india</p>
+      <h2>Built around the way you actually shop</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card"><span class="benefit-mark">UI</span><h3>User-Friendly</h3><p>A simple, accessible platform to navigate products and services.</p></div>
+      <div class="benefit-card"><span class="benefit-mark">TRACK</span><h3>Transparent Orders</h3><p>Visibility from order confirmation all the way to delivery.</p></div>
+      <div class="benefit-card"><span class="benefit-mark">DIGITAL</span><h3>Digital Convenience</h3><p>Shop flexibly, without traditional shopping limitations.</p></div>
+      <div class="benefit-card"><span class="benefit-mark">CARE</span><h3>Customer-Centric</h3><p>Prioritizing convenience, communication, and experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="future">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;">The Future of Online Retail</p>
+    <h2>Adapting to how India shops next</h2>
+    <p>As online retail grows, Cart2india continues to focus on accessibility, transparency, and customer experience — bringing smarter, more convenient shopping to every customer.</p>
+    <a href="#top" class="btn btn-primary">Start Shopping on Cart2india</a>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h2>Everything you need to know</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q">What is Cart2india? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Cart2india is an online retail platform designed to provide customers with a convenient digital shopping experience, including product browsing, ordering, and shipment tracking.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How does Cart2india Online work? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Cart2india Online allows customers to explore products, place orders digitally, and receive updates throughout the delivery process.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How can I check my order status using Cart2india Tracking? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Customers can use the Cart2india Tracking feature to monitor shipment updates and stay informed about their order progress.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are Cart2india reviews helpful before shopping? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Cart2india reviews can provide insights into customer experiences, including product availability, delivery processes, and overall platform usability.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What is Cart2india Online Retail Private Limited? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Cart2india Online Retail Private Limited is the organization associated with the Cart2india platform, focusing on providing digital retail solutions and improving online shopping accessibility.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="dot"></span>Cart2india</div>
+        <p>Simplifying online shopping and delivery solutions across India — from product discovery to your doorstep.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#how-it-works">How it Works</a></li>
+          <li><a href="#tracking">Tracking</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">Cart2india Online Retail Pvt. Ltd.</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#">Contact Support</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Press</h5>
+        <div class="pr-box">
+          Read our latest press release covering Cart2india's platform and services.
+          <br>
+          <a href="#" id="prLink">View Press Release →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cart2india Online Retail Private Limited. All rights reserved.</span>
+      <span>Made for simpler shopping, across India.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Mobile burger toggle
+  const burger = document.querySelector('.burger');
+  const navlinks = document.querySelector('.navlinks');
+  burger.addEventListener('click', ()=>{
+    const isFlex = navlinks.style.display === 'flex';
+    navlinks.style.display = isFlex ? 'none' : 'flex';
+    navlinks.style.flexDirection = 'column';
+    navlinks.style.position = 'absolute';
+    navlinks.style.top = '68px';
+    navlinks.style.left = '0';
+    navlinks.style.right = '0';
+    navlinks.style.background = '#fdf7ee';
+    navlinks.style.padding = '20px 28px';
+    navlinks.style.gap = '18px';
+    navlinks.style.borderBottom = '1px solid rgba(21,28,51,0.1)';
+  });
+
+  // PR link placeholder notice
+  document.getElementById('prLink').addEventListener('click', function(e){
+    if(this.getAttribute('href') === '#'){
+      e.preventDefault();
+      alert('Add your press release URL here — replace the href of #prLink in the HTML.');
+    }
+  });
+</script>
+
+</body>
+</html>
+
